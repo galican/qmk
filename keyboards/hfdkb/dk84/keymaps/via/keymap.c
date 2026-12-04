@@ -19,10 +19,10 @@
 #include "common/bt_task.h"
 
 enum __layers {
-    WIN_B,
-    WIN_FN,
     MAC_B,
     MAC_FN,
+    WIN_B,
+    WIN_FN,
 };
 
 #define BT1 BT_HOST1
@@ -281,8 +281,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             if (record->event.pressed) {
                 key_press_status |= KEY_M_PRESSED;
                 if (key_press_status == FUN_MAC_OS_MODE) {
-                    if (get_highest_layer(default_layer_state) == 0) { // WIN_BASE
-                        set_single_persistent_default_layer(2);
+                    if (get_highest_layer(default_layer_state) == 2) { // WIN_BASE
+                        set_single_persistent_default_layer(0);
                         if (keymap_config.no_gui) {
                             keymap_config.no_gui = false;
                         }
@@ -305,7 +305,19 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             if (record->event.pressed) {
                 key_press_status |= KEY_W_PRESSED;
                 if (key_press_status == FUN_WIN_OS_MODE) {
-                    set_single_persistent_default_layer(0);
+                    if (get_highest_layer(default_layer_state) == 0) { // MAC_BASE
+                        set_single_persistent_default_layer(2);
+                        // if (!keymap_config.no_gui) {
+                        //     keymap_config.no_gui = true;
+                        // }
+                        // eeconfig_update_keymap(&keymap_config);
+                        // single_blink_cnt   = 6;
+                        // single_blink_color = (RGB){0xFF / 3, 0xFF, 0xFF};
+                        // if (timer_elapsed32(single_blink_time) >= 300) {
+                        //     single_blink_time = timer_read32();
+                        // }
+                        // single_blink_index = GUI_LOCK_LED_INDEX;
+                    }
                     return false;
                 }
             } else {
